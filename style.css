@@ -68,7 +68,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 /* 成績單（彩色印刷＋學築品牌視覺報告） */
 .report-container{
   max-width:920px; margin:0 auto; background:#ffffff; color:#0f172a;
-  padding:26px 34px 28px 34px; border-radius:8px;
+  padding:26px 34px 28px 34px; border-radius:0;
   box-shadow:0 16px 42px rgba(15,23,42,.28);
   border-top:5px solid #1d4ed8;
 }
@@ -82,7 +82,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 .report-container .logo{
   font-size:.68em; font-weight:800; letter-spacing:.1em; line-height:1.3;
   text-transform:uppercase; color:#1e40af;
-  background:#eff6ff; padding:4px 9px; border-radius:6px; border:1px solid #dbeafe;
+  background:#eff6ff; padding:4px 9px; border-radius:0; border:1px solid #dbeafe;
 }
 .report-title-wrap{ text-align:right; }
 .report-container .report-title{
@@ -95,7 +95,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 /* 學生資訊（四欄一體化藍色系表格列） */
 .info-section{
   display:grid; grid-template-columns:repeat(4,1fr);
-  border:1px solid #bfdbfe; border-radius:8px; overflow:hidden;
+  border:1px solid #bfdbfe; border-radius:0; overflow:hidden;
   margin-bottom:16px; background:#f8faff;
 }
 .info-card{
@@ -111,7 +111,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 
 /* 總結 KPI 儀表板（藍金漸層底） */
 .summary-section{
-  margin-bottom:20px; border:1px solid #bfdbfe; border-radius:10px;
+  margin-bottom:20px; border:1px solid #bfdbfe; border-radius:0;
   padding:15px 18px;
   background:linear-gradient(135deg,#eff6ff 0%,#fefce8 100%);
   color:#0f172a;
@@ -144,7 +144,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
   gap:10px; flex:1; min-width:260px;
 }
 .kpi-card{
-  background:#ffffff; border:1px solid #dbeafe; border-radius:8px;
+  background:#ffffff; border:1px solid #dbeafe; border-radius:0;
   padding:9px 12px; text-align:left;
   box-shadow:0 2px 6px rgba(29,78,216,.05);
 }
@@ -162,14 +162,14 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 }
 .section-header h3::before{
   content:""; display:inline-block; width:10px; height:10px;
-  background:linear-gradient(135deg,#1d4ed8,#eab308); border-radius:2px; flex-shrink:0;
+  background:linear-gradient(135deg,#1d4ed8,#eab308); border-radius:0; flex-shrink:0;
 }
 .section-subtitle{ font-size:.78em; color:#64748b; font-weight:600; }
 
 /* 掌握度總覽圖例（越熟練越淡，待加強最深） */
 .analysis-section{ margin-bottom:20px; }
 .mastery-overview{
-  background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;
+  background:#f8fafc; border:1px solid #e2e8f0; border-radius:0;
   padding:8px 14px; margin-bottom:14px;
 }
 .mastery-legend{
@@ -188,7 +188,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
   display:grid; grid-template-columns:370px 1fr; gap:24px; align-items:stretch;
 }
 .radar-panel{
-  background:#f8faff; border:1px solid #dbeafe; border-radius:10px; padding:10px 6px;
+  background:#f8faff; border:1px solid #dbeafe; border-radius:0; padding:10px 6px;
   display:flex; flex-direction:column; justify-content:center; align-items:center;
   align-self:stretch;
 }
@@ -213,16 +213,16 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 
 /* 越熟練顏色越淡，待加強最深 */
 .skill-pill{
-  font-size:.7em; font-weight:700; padding:1.5px 8px; border-radius:999px;
+  font-size:.7em; font-weight:700; padding:1.5px 8px; border-radius:0;
 }
 .pill-high{ background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; }
 .pill-med{ background:#fef3c7; color:#b45309; border:1px solid #fcd34d; }
 .pill-low{ background:#dc2626; color:#ffffff; }
 
 .skill-track{
-  height:5px; width:100%; background:#f1f5f9; border-radius:999px; overflow:hidden;
+  height:5px; width:100%; background:#f1f5f9; border-radius:0; overflow:hidden;
 }
-.skill-fill{ height:100%; border-radius:999px; }
+.skill-fill{ height:100%; border-radius:0; }
 .fill-high{ background:#a7f3d0; }
 .fill-med{ background:#f59e0b; }
 .fill-low{ background:#dc2626; }
@@ -231,7 +231,7 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
   display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;
 }
 .sub-skill-chip{
-  font-size:.72em; padding:2px 7px; border-radius:4px; font-weight:600;
+  font-size:.72em; padding:2px 7px; border-radius:0; font-weight:600;
   border:1px solid #d1fae5; background:#f0fdf4; color:#047857;
 }
 .sub-skill-chip.sub-med{ border-color:#fde68a; background:#fffbeb; color:#b45309; }
@@ -239,15 +239,15 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 
 /* 評語 */
 .assessment-section{
-  margin-top:16px; padding:14px 18px; border-radius:10px;
-  background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #1d4ed8; color:#0f172a;
+  margin-top:16px; padding:14px 18px; border-radius:0;
+  background:#f8fafc; border:none; border-left:4px solid #1d4ed8; color:#0f172a;
 }
 .assessment-section p{ margin:6px 0 0 0; line-height:1.62; color:#1e293b; font-size:.9em; }
 .assessment-chips{ display:flex; flex-direction:column; gap:6px; margin-top:10px; }
 .chip-row{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:.78em; }
 .chip-row-label{ font-weight:700; color:#334155; margin-right:2px; }
 .tag-chip{
-  padding:2px 8px; border-radius:999px; font-weight:600;
+  padding:2px 8px; border-radius:0; font-weight:600;
   background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;
 }
 .tag-weak{ background:#dc2626; color:#ffffff; border-color:#dc2626; }
