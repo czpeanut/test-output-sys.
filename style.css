@@ -177,9 +177,9 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 .legend-icon{
   width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0;
 }
-.icon-high{ background:#1f2937; border:1.5px solid #1f2937; }
-.icon-med{ background:linear-gradient(90deg,#1f2937 50%,#ffffff 50%); border:1.5px solid #1f2937; }
-.icon-low{ background:#ffffff; border:1.5px solid #6b7280; }
+.icon-high{ background:#ffffff; border:1.5px solid #9ca3af; }
+.icon-med{ background:linear-gradient(90deg,#6b7280 50%,#ffffff 50%); border:1.5px solid #6b7280; }
+.icon-low{ background:#1f2937; border:1.5px solid #1f2937; }
 
 /* 雷達圖（上下置中） + 右側分類條目 */
 .chart-split-layout{
@@ -213,26 +213,27 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 .skill-pill{
   font-size:.7em; font-weight:700; padding:1.5px 8px; border-radius:999px;
 }
-.pill-high{ background:#1f2937; color:#ffffff; }
-.pill-med{ background:#6b7280; color:#ffffff; }
-.pill-low{ background:#e5e7eb; color:#374151; }
+.pill-high{ background:#f3f4f6; color:#6b7280; border:1px solid #e5e7eb; }
+.pill-med{ background:#e5e7eb; color:#374151; }
+.pill-low{ background:#1f2937; color:#ffffff; }
 
 .skill-track{
   height:4px; width:100%; background:#e5e7eb; border-radius:999px; overflow:hidden;
 }
 .skill-fill{ height:100%; border-radius:999px; }
-.fill-high{ background:#374151; }
+.fill-high{ background:#d1d5db; }
 .fill-med{ background:#6b7280; }
-.fill-low{ background:#9ca3af; }
+.fill-low{ background:#1f2937; }
 
 .cat-sub-skills{
   display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;
 }
 .sub-skill-chip{
   font-size:.72em; padding:2px 7px; border-radius:4px; font-weight:600;
-  border:1px solid #d1d5db; background:#ffffff; color:#374151;
+  border:1px solid #e5e7eb; background:#ffffff; color:#6b7280;
 }
-.sub-skill-chip.sub-low{ border-color:#9ca3af; background:#f3f4f6; color:#111827; }
+.sub-skill-chip.sub-med{ border-color:#d1d5db; background:#f3f4f6; color:#374151; }
+.sub-skill-chip.sub-low{ border-color:#1f2937; background:#1f2937; color:#ffffff; }
 
 /* 評語 */
 .assessment-section{
@@ -251,9 +252,9 @@ button:active{ transform:translateY(0); box-shadow:0 0 8px rgba(0,240,255,.5); }
 .chip-row-label{ font-weight:700; color:#374151; margin-right:2px; }
 .tag-chip{
   padding:2px 8px; border-radius:999px; font-weight:600;
-  background:#ffffff; color:#1f2937; border:1px solid #d1d5db;
+  background:#ffffff; color:#6b7280; border:1px solid #e5e7eb;
 }
-.tag-weak{ background:#f3f4f6; color:#111827; border-color:#9ca3af; }
+.tag-weak{ background:#1f2937; color:#ffffff; border-color:#1f2937; }
 
 /* 補習班標籤（頁尾風格） */
 .cram-school-label{
