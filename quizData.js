@@ -5931,7 +5931,7 @@ const allGradeData = {
       ]
     }
   },
-  "115學築盃小五": {
+  "2026學築盃學力競賽(小五)": {
     "gradeBands": {
       "國語": {
         "mode": "score",
@@ -6815,7 +6815,7 @@ const allGradeData = {
       ]
     }
   },
-  "115學築盃小六": {
+  "2026學築盃學力競賽(小六)": {
     "gradeBands": {
       "國語": {
         "mode": "score",

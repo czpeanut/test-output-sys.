@@ -834,7 +834,7 @@ function renderRadarChartSVG(categories) {
     const rr = (r * c.percentage) / 100;
     const x = (cx + rr * Math.cos(a)).toFixed(1);
     const y = (cy + rr * Math.sin(a)).toFixed(1);
-    return `<circle cx="${x}" cy="${y}" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>`;
+    return `<circle cx="${x}" cy="${y}" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.6"/>`;
   }).join('');
 
   const labels = categories.map((c, i) => {
@@ -864,7 +864,7 @@ function renderRadarChartSVG(categories) {
       ${rings}
       ${axes}
       ${ringLabels}
-      <polygon points="${dataPts}" fill="rgba(55, 65, 81, 0.14)" stroke="#374151" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="${dataPts}" fill="rgba(29, 78, 216, 0.16)" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
       ${dots}
       ${labels}
     </svg>
@@ -1154,7 +1154,7 @@ function analyzeAndGenerateReport() {
   const circumference = 2 * Math.PI * radius;
   const dashOffset = (circumference * (1 - ringPct / 100)).toFixed(2);
   const tierClass = gradeBand.startsWith('A') ? 'tier-a' : (gradeBand.startsWith('B') ? 'tier-b' : 'tier-c');
-  const strokeColor = gradeBand.startsWith('A') ? '#374151' : (gradeBand.startsWith('B') ? '#6b7280' : '#9ca3af');
+  const strokeColor = gradeBand.startsWith('A') ? '#1d4ed8' : (gradeBand.startsWith('B') ? '#d97706' : '#dc2626');
 
   const kpiCards = [
     `<div class="kpi-card"><div class="kpi-label">答對題數</div><div class="kpi-value">${correctCount} / ${totalItems} 題</div></div>`,
