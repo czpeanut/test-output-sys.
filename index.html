@@ -17,7 +17,7 @@
     </select>
 
     <div id="math-nonchoice-container" class="math-score-container hidden">
-      <label for="math-nonchoice-score">非選題得分 (0～6)</label>
+      <label id="math-nonchoice-label" for="math-nonchoice-score">非選題得分 (0～6)</label>
       <input
         type="number"
         id="math-nonchoice-score"
@@ -49,7 +49,7 @@
       <option value="粹學">粹學</option>
     </select>
 
-    <h2>答案輸入（輸入 A～E 後自動跳格）</h2>
+    <h2 id="answers-heading">答案輸入（輸入 A～E 後自動跳格）</h2>
     <div id="answers-form">
       <p style="text-align:center;color:#888;">請先選擇科目</p>
     </div>
@@ -58,9 +58,23 @@
   </div>
 
   <div id="report-container" class="report-container hidden">
-    <header>
-      <div class="logo">ACADEMIC ANALYSIS REPORT</div>
-      <div class="report-title" id="report-subject-title">學科能力深度評估報告</div>
+    <header class="report-header">
+      <div class="brand-lockup">
+        <svg class="brand-logo-svg" viewBox="0 0 44 36" width="38" height="31" aria-label="學築文理 Logo">
+          <rect x="2"  y="22" width="6" height="12" rx="1" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+          <rect x="10" y="15" width="6" height="19" rx="1" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+          <rect x="18" y="19" width="6" height="15" rx="1" fill="#374151" stroke="#1f2937" stroke-width="1.6"/>
+          <rect x="26" y="9"  width="6" height="25" rx="1" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+          <rect x="34" y="3"  width="6" height="31" rx="1" fill="#1f2937" stroke="#1f2937" stroke-width="1.6"/>
+        </svg>
+        <span class="brand-name" id="header-cram-name">學築文理</span>
+        <div class="brand-divider"></div>
+        <div class="logo">ACADEMIC<br/>ANALYSIS REPORT</div>
+      </div>
+      <div class="report-title-wrap">
+        <div class="report-title" id="report-subject-title">學科能力深度評估報告</div>
+        <div class="report-subtitle" id="report-subtitle">學科能力深度評估與診斷報告</div>
+      </div>
     </header>
 
     <section id="student-info-display" class="info-section"></section>
@@ -68,23 +82,16 @@
     <section id="score-summary" class="summary-section"></section>
 
     <section id="knowledge-analysis" class="analysis-section">
-      <h3 id="h3-knowledge-analysis">:: 知識點熟練度分析 ::</h3>
-      <!-- 僅表格，無雷達圖 -->
-      <div id="skill-chart">
-        <table class="skill-table" style="width:100%;">
-          <thead>
-            <tr>
-              <th>知識點</th><th>掌握程度</th>
-              <th>知識點</th><th>掌握程度</th>
-            </tr>
-          </thead>
-          <tbody id="skill-table-body-two-columns"></tbody>
-        </table>
+      <div class="section-header">
+        <h3 id="h3-knowledge-analysis">知識點熟練度分析</h3>
+        <span class="section-subtitle">各單元掌握度與強弱項分布</span>
       </div>
+      <div id="mastery-overview" class="mastery-overview"></div>
+      <div id="skill-chart"></div>
     </section>
 
     <section id="assessment-text" class="assessment-section">
-      <h3>:: 綜合能力評語 ::</h3>
+      <div class="section-header"><h3>綜合能力評語</h3></div>
       <p id="assessment-message">正在分析中...</p>
     </section>
 
