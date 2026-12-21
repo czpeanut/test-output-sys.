@@ -33,3 +33,6 @@ python3 grader/grade_scans.py --pdf 國文答案卷.pdf --subject 國語 --dry-r
 1. **掃描解析度**：建議 **200～300 DPI 灰階或彩色**，避免純黑白二值化導致淡鉛筆筆跡斷裂。
 2. **頁數固定**：英語科雙面掃描請維持「固定 2 頁/人」順序，避免缺頁造成後續學生錯位。
 3. **複核機制**：輸出 CSV 內含 `需人工複核` 與 `低信心題號` 欄位，老師僅需針對標記為「是」的少數格子快速確認即可。
+
+## 4. 雲端自動收件架構文件
+若要串接「各分校網頁上傳 → Google Drive → 每小時 Agent 自動閱卷」，請參閱完整技術方案與 `Code.gs` 範例：[docs/SCAN_UPLOAD_ARCHITECTURE.md](../docs/SCAN_UPLOAD_ARCHITECTURE.md)。
