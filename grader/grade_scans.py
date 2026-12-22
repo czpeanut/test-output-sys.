@@ -82,6 +82,10 @@ def normalize_math_answer(raw: str) -> str:
     m_zh_time = re.match(r"^0?(\d{1,2})\s*[時點]\s*(\d{1,2})\s*分?$", s)
     if m_zh_time:
         return f"{int(m_zh_time.group(1))}:{int(m_zh_time.group(2)):02d}"
+    # 英文時間「9hr12min」「9h12m」->「9:12」
+    m_en_time = re.match(r"^0?(\d{1,2})\s*(?:hrs?|h)\s*(\d{1,2})\s*(?:mins?|m)?$", s, re.IGNORECASE)
+    if m_en_time:
+        return f"{int(m_en_time.group(1))}:{int(m_en_time.group(2)):02d}"
     # 剝除尾端單位（可能重複兩層，例如 "min後"）
     s = re.sub(r"\s+", " ", s).strip()
     for _ in range(2):
