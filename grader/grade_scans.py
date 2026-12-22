@@ -91,6 +91,61 @@ def is_math_correct(student_raw: str, expected: str) -> bool:
     return bool(a and b and a == b)
 
 
+
+NEAREST_CHOICE_MAP = {
+    "P": "D",
+    "O": "D",
+    "0": "D",
+    "Q": "D",
+    "F": "B",
+    "E": "B",
+    "8": "B",
+    "R": "B",
+    "G": "C",
+    "L": "C",
+    "4": "A",
+}
+
+
+def coerce_choice_option(raw: str, valid_options: tuple[str, ...] = ("A", "B", "C", "D")) -> str:
+    """將手寫單選辨識結果約束在合法選項內，避免出現 P/F 等不可能的字母"""
+    if not raw:
+        return ""
+    ch = str(raw).strip().upper()
+    if len(ch) > 1:
+        # 若有多字元，優先取最後一個合法選項（塗改後重寫通常寫在右側）
+        for c in reversed(ch):
+            if c in valid_options:
+                return c
+        ch = ch[-1]
+    if ch in valid_options:
+        return ch
+    mapped = NEAREST_CHOICE_MAP.get(ch, "")
+    return mapped if mapped in valid_options else ""
+
+
+def reconcile_student_names(records: list[dict], reference_names: list[str] | None = None) -> list[dict]:
+    """跨科／名單模糊比對：若姓名與已知標準名單僅差 1 字（如 林旭勳 vs 林昶勳），自動校正"""
+    from difflib import SequenceMatcher
+    pool = list(dict.fromkeys(reference_names or []))
+    if not pool:
+        return records
+    for rec in records:
+        name = (rec.get("student_name") or "").strip()
+        if not name or name in pool:
+            continue
+        best_match = None
+        best_ratio = 0.0
+        for cand in pool:
+            if len(cand) == len(name):
+                ratio = SequenceMatcher(None, name, cand).ratio()
+                if ratio > best_ratio:
+                    best_ratio = ratio
+                    best_match = cand
+        if best_match and best_ratio >= 0.65:
+            rec["student_name"] = best_match
+    return records
+
 def compute_grade_band(grade_cfg: dict, subject: str, correct_count: int, total_score: float) -> str:
     bands = grade_cfg.get("gradeBands", {}).get(subject)
     if not bands:
@@ -121,8 +176,9 @@ def build_vision_prompt(subject: str, num_questions: int, has_translation: bool,
         )
     else:
         ans_desc = (
-            f"1 到 {num_questions} 題為手寫單選題（僅 A、B、C、D）。"
-            "請辨識每格手寫字母並轉為大寫 A/B/C/D；若空白填 ''，若字跡極模糊或塗改難以辨識請填入最佳猜測並將題號列入 low_confidence_questions。"
+            f"1 到 {num_questions} 題為手寫單選題，合法選項嚴格僅限 A、B、C、D（絕不可回傳 P、F 等非選項字母）。"
+            "若字跡看似 P 請依筆畫歸為最接近的 D，看似 F 請歸為最接近的 B；"
+            "塗改／劃掉重寫屬於正常作答，不因塗改扣分或標記低信心，請直接回傳最終保留的清楚選項；僅在完全空白時填 ''。"
         )
     trans_desc = ""
     if has_translation:
@@ -196,7 +252,8 @@ def grade_student(
         if is_fill:
             ok = is_math_correct(stu_ans, q["correct"])
         else:
-            ok = str(stu_ans).strip().upper() == str(q["correct"]).strip().upper()
+            stu_ans = coerce_choice_option(stu_ans)
+            ok = stu_ans == str(q["correct"]).strip().upper()
         if ok:
             correct_count += 1
             raw_score += float(q["weight"])
@@ -226,6 +283,7 @@ def grade_student(
     needs_review = bool(low_conf) or bool(subj_cfg.get("nonChoice")) or (student_record.get("student_name") in ("", "未辨識"))
 
     return {
+        "branch": student_record.get("branch", ""),
         "student_name": student_record.get("student_name", "未辨識"),
         "grade": student_record.get("grade_name", ""),
         "subject": subject,
@@ -248,10 +306,11 @@ def export_outputs(results: list[dict], out_dir: Path, subject: str) -> tuple[Pa
 
     with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["頁次/份數", "學生姓名", "科目", "答對題數", "總題數", "翻譯/非選建議分", "換算總分", "會考等級", "需人工複核", "低信心題號"])
+        writer.writerow(["頁次/份數", "分校", "學生姓名", "科目", "答對題數", "總題數", "翻譯/非選建議分", "換算總分", "會考等級", "需人工複核", "低信心題號"])
         for idx, r in enumerate(results, 1):
             writer.writerow([
                 idx,
+                r.get("branch", ""),
                 r["student_name"],
                 r["subject"],
                 r["correct_count"],
@@ -276,6 +335,7 @@ def main():
     parser.add_argument("--subject", required=True, choices=["國語", "英語", "數學"], help="科目")
     parser.add_argument("--pages-per-student", type=int, default=0, help="每位學生頁數（預設：英語=2，國/數=1）")
     parser.add_argument("--dpi", type=int, default=200, help="PDF 轉圖解析度")
+    parser.add_argument("--branch", default="", help="分校名稱（例如：道明校）")
     parser.add_argument("--out", default="./grader_output", help="輸出資料夾")
     parser.add_argument("--model", default="gemini-2.5-flash", help="Gemini 視覺模型名稱")
     parser.add_argument("--quiz-data", default=str(DEFAULT_QUIZ_DATA), help="quizData.js 路徑")
@@ -314,6 +374,7 @@ def main():
             print(f"[{idx}/{len(students_batches)}] 辨識中: {[p.name for p in batch]} ...")
             parsed = call_gemini_vision(batch, prompt, api_key, model=args.model)
             parsed["grade_name"] = args.grade
+            parsed["branch"] = args.branch
             results.append(grade_student(parsed, grade_cfg, args.subject))
 
         csv_p, json_p = export_outputs(results, Path(args.out), args.subject)
