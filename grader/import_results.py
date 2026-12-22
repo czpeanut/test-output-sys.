@@ -8,7 +8,7 @@
 規則與分校頁面 src/exams/pipeline.ts convertResults 相同：
 - 作答取 per_question（依題號），英語帶入翻譯分 non_choice_score
 - 姓名空白／「未辨識」、重複姓名的那份不匯入
-- 名冊沒有的學生會建立，就讀學校填分校完整名稱
+- 分校已建名冊時，姓名只差一個字的自動改成名冊上的名字；名冊沒有的學生會建立，就讀學校填分校完整名稱
 - 已經有這一科成績的學生「不覆蓋」（老師可能已經手動輸入或修改過），列在輸出中
 """
 
@@ -75,6 +75,19 @@ def main() -> None:
     roster = {s["student"] for s in http_json(f"{a.site}/api/exam/students?{q}").get("students", [])}
     existing = {r["student"] for r in http_json(f"{a.site}/api/exam/answers?{q}").get("rows", []) if r.get("subject") == subject}
     rows, problems = convert(results, subject)
+
+    # 名冊對應：分校已建名冊時，辨識出的姓名若不在名冊上，找名冊中同字數、至少只差一個字、且唯一的名字取代
+    renamed = []
+    for row in rows:
+        name = row["student"]
+        if name in roster or not roster:
+            continue
+        cands = [r for r in roster if len(r) == len(name) and sum(a == b for a, b in zip(r, name)) >= max(1, len(name) - 1)]
+        if len(cands) == 1 and cands[0] not in {x["student"] for x in rows}:
+            renamed.append(f"{name}→{cands[0]}")
+            row["student"] = cands[0]
+    if renamed:
+        problems.append("依名冊更正姓名：" + "、".join(renamed))
 
     imported, skipped = [], []
     for row in rows:
