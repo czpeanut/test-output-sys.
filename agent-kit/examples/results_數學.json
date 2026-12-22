@@ -1,0 +1,502 @@
+[
+  {
+    "branch": "學築文理 五福校",
+    "student_name": "王小明",
+    "grade": "2026學築盃學力競賽(小六)",
+    "subject": "數學",
+    "correct_count": 23,
+    "total_questions": 25,
+    "non_choice_score": null,
+    "total_score": 92.0,
+    "grade_band": "A++",
+    "low_confidence_questions": [],
+    "needs_review": false,
+    "per_question": [
+      {
+        "id": 1,
+        "student": "2/5",
+        "correct": "2/5",
+        "is_correct": true
+      },
+      {
+        "id": 2,
+        "student": "6包",
+        "correct": "6",
+        "is_correct": true
+      },
+      {
+        "id": 3,
+        "student": "12分鐘後",
+        "correct": "12",
+        "is_correct": true
+      },
+      {
+        "id": 4,
+        "student": "1260公尺",
+        "correct": "1260",
+        "is_correct": true
+      },
+      {
+        "id": 5,
+        "student": "46根",
+        "correct": "46",
+        "is_correct": true
+      },
+      {
+        "id": 6,
+        "student": "200秒",
+        "correct": "200",
+        "is_correct": true
+      },
+      {
+        "id": 7,
+        "student": "約49.12公分",
+        "correct": "49.12",
+        "is_correct": true
+      },
+      {
+        "id": 8,
+        "student": "187.92m",
+        "correct": "187.92",
+        "is_correct": true
+      },
+      {
+        "id": 9,
+        "student": "5段",
+        "correct": "5",
+        "is_correct": true
+      },
+      {
+        "id": 10,
+        "student": "9時12分",
+        "correct": "09:12",
+        "is_correct": true
+      },
+      {
+        "id": 11,
+        "student": "0.4公升",
+        "correct": "0.4",
+        "is_correct": true
+      },
+      {
+        "id": 12,
+        "student": "62元",
+        "correct": "62",
+        "is_correct": true
+      },
+      {
+        "id": 13,
+        "student": "0.1m",
+        "correct": "0.1",
+        "is_correct": true
+      },
+      {
+        "id": 14,
+        "student": "0.628m^2",
+        "correct": "0.628",
+        "is_correct": true
+      },
+      {
+        "id": 15,
+        "student": "38輛",
+        "correct": "38",
+        "is_correct": true
+      },
+      {
+        "id": 16,
+        "student": "90公尺",
+        "correct": "90",
+        "is_correct": true
+      },
+      {
+        "id": 17,
+        "student": "6盞",
+        "correct": "6",
+        "is_correct": true
+      },
+      {
+        "id": 18,
+        "student": "670m",
+        "correct": "670",
+        "is_correct": true
+      },
+      {
+        "id": 19,
+        "student": "11題",
+        "correct": "11",
+        "is_correct": true
+      },
+      {
+        "id": 20,
+        "student": "19支",
+        "correct": "19",
+        "is_correct": true
+      },
+      {
+        "id": 21,
+        "student": "2公尺",
+        "correct": "2",
+        "is_correct": true
+      },
+      {
+        "id": 22,
+        "student": "31.4m^2",
+        "correct": "31.4",
+        "is_correct": true
+      },
+      {
+        "id": 23,
+        "student": "1/8公升",
+        "correct": "1/8",
+        "is_correct": true
+      },
+      {
+        "id": 24,
+        "student": "",
+        "correct": "501",
+        "is_correct": false
+      },
+      {
+        "id": 25,
+        "student": "",
+        "correct": "36",
+        "is_correct": false
+      }
+    ],
+    "translation_texts": []
+  },
+  {
+    "branch": "學築文理 五福校",
+    "student_name": "陳小華",
+    "grade": "2026學築盃學力競賽(小六)",
+    "subject": "數學",
+    "correct_count": 6,
+    "total_questions": 25,
+    "non_choice_score": null,
+    "total_score": 24.0,
+    "grade_band": "C",
+    "low_confidence_questions": [
+      8
+    ],
+    "needs_review": true,
+    "per_question": [
+      {
+        "id": 1,
+        "student": "2:5",
+        "correct": "2/5",
+        "is_correct": false
+      },
+      {
+        "id": 2,
+        "student": "6",
+        "correct": "6",
+        "is_correct": true
+      },
+      {
+        "id": 3,
+        "student": "12",
+        "correct": "12",
+        "is_correct": true
+      },
+      {
+        "id": 4,
+        "student": "1260",
+        "correct": "1260",
+        "is_correct": true
+      },
+      {
+        "id": 5,
+        "student": "45根",
+        "correct": "46",
+        "is_correct": false
+      },
+      {
+        "id": 6,
+        "student": "225秒",
+        "correct": "200",
+        "is_correct": false
+      },
+      {
+        "id": 7,
+        "student": "25.12cm",
+        "correct": "49.12",
+        "is_correct": false
+      },
+      {
+        "id": 8,
+        "student": "187.92",
+        "correct": "187.92",
+        "is_correct": true
+      },
+      {
+        "id": 9,
+        "student": "42段",
+        "correct": "5",
+        "is_correct": false
+      },
+      {
+        "id": 10,
+        "student": "10:12",
+        "correct": "09:12",
+        "is_correct": false
+      },
+      {
+        "id": 11,
+        "student": "0.9L",
+        "correct": "0.4",
+        "is_correct": false
+      },
+      {
+        "id": 12,
+        "student": "58元",
+        "correct": "62",
+        "is_correct": false
+      },
+      {
+        "id": 13,
+        "student": "0.1",
+        "correct": "0.1",
+        "is_correct": true
+      },
+      {
+        "id": 14,
+        "student": "1.256m^2",
+        "correct": "0.628",
+        "is_correct": false
+      },
+      {
+        "id": 15,
+        "student": "",
+        "correct": "38",
+        "is_correct": false
+      },
+      {
+        "id": 16,
+        "student": "114m",
+        "correct": "90",
+        "is_correct": false
+      },
+      {
+        "id": 17,
+        "student": "6盞",
+        "correct": "6",
+        "is_correct": true
+      },
+      {
+        "id": 18,
+        "student": "",
+        "correct": "670",
+        "is_correct": false
+      },
+      {
+        "id": 19,
+        "student": "9題",
+        "correct": "11",
+        "is_correct": false
+      },
+      {
+        "id": 20,
+        "student": "21支",
+        "correct": "19",
+        "is_correct": false
+      },
+      {
+        "id": 21,
+        "student": "",
+        "correct": "2",
+        "is_correct": false
+      },
+      {
+        "id": 22,
+        "student": "",
+        "correct": "31.4",
+        "is_correct": false
+      },
+      {
+        "id": 23,
+        "student": "1/2kg",
+        "correct": "1/8",
+        "is_correct": false
+      },
+      {
+        "id": 24,
+        "student": "",
+        "correct": "501",
+        "is_correct": false
+      },
+      {
+        "id": 25,
+        "student": "",
+        "correct": "36",
+        "is_correct": false
+      }
+    ],
+    "translation_texts": []
+  },
+  {
+    "branch": "學築文理 五福校",
+    "student_name": "林大同",
+    "grade": "2026學築盃學力競賽(小六)",
+    "subject": "數學",
+    "correct_count": 25,
+    "total_questions": 25,
+    "non_choice_score": null,
+    "total_score": 100.0,
+    "grade_band": "A++",
+    "low_confidence_questions": [],
+    "needs_review": false,
+    "per_question": [
+      {
+        "id": 1,
+        "student": "2/5",
+        "correct": "2/5",
+        "is_correct": true
+      },
+      {
+        "id": 2,
+        "student": "6",
+        "correct": "6",
+        "is_correct": true
+      },
+      {
+        "id": 3,
+        "student": "12",
+        "correct": "12",
+        "is_correct": true
+      },
+      {
+        "id": 4,
+        "student": "1260",
+        "correct": "1260",
+        "is_correct": true
+      },
+      {
+        "id": 5,
+        "student": "46",
+        "correct": "46",
+        "is_correct": true
+      },
+      {
+        "id": 6,
+        "student": "200",
+        "correct": "200",
+        "is_correct": true
+      },
+      {
+        "id": 7,
+        "student": "49.12",
+        "correct": "49.12",
+        "is_correct": true
+      },
+      {
+        "id": 8,
+        "student": "187.92",
+        "correct": "187.92",
+        "is_correct": true
+      },
+      {
+        "id": 9,
+        "student": "5",
+        "correct": "5",
+        "is_correct": true
+      },
+      {
+        "id": 10,
+        "student": "09:12",
+        "correct": "09:12",
+        "is_correct": true
+      },
+      {
+        "id": 11,
+        "student": "0.4",
+        "correct": "0.4",
+        "is_correct": true
+      },
+      {
+        "id": 12,
+        "student": "62",
+        "correct": "62",
+        "is_correct": true
+      },
+      {
+        "id": 13,
+        "student": "0.1",
+        "correct": "0.1",
+        "is_correct": true
+      },
+      {
+        "id": 14,
+        "student": "0.628",
+        "correct": "0.628",
+        "is_correct": true
+      },
+      {
+        "id": 15,
+        "student": "38",
+        "correct": "38",
+        "is_correct": true
+      },
+      {
+        "id": 16,
+        "student": "90",
+        "correct": "90",
+        "is_correct": true
+      },
+      {
+        "id": 17,
+        "student": "6",
+        "correct": "6",
+        "is_correct": true
+      },
+      {
+        "id": 18,
+        "student": "670",
+        "correct": "670",
+        "is_correct": true
+      },
+      {
+        "id": 19,
+        "student": "11",
+        "correct": "11",
+        "is_correct": true
+      },
+      {
+        "id": 20,
+        "student": "19",
+        "correct": "19",
+        "is_correct": true
+      },
+      {
+        "id": 21,
+        "student": "2",
+        "correct": "2",
+        "is_correct": true
+      },
+      {
+        "id": 22,
+        "student": "31.4",
+        "correct": "31.4",
+        "is_correct": true
+      },
+      {
+        "id": 23,
+        "student": "1/8",
+        "correct": "1/8",
+        "is_correct": true
+      },
+      {
+        "id": 24,
+        "student": "501",
+        "correct": "501",
+        "is_correct": true
+      },
+      {
+        "id": 25,
+        "student": "36",
+        "correct": "36",
+        "is_correct": true
+      }
+    ],
+    "translation_texts": []
+  }
+]
