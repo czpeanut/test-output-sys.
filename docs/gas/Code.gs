@@ -100,11 +100,26 @@ function doPost(e) {
   }
 }
 
+// GET ?action=download&token=…&base=…&part=0  → 分段下載待閱卷 PDF（給閱卷 Agent；雲端硬碟連接器只能下載 10 MB 以內的檔案）
+// 每段 4 MB 原始資料（Base64 後約 5.3 MB），回傳 { ok, size, parts, part, data }
+function download_(p) {
+  const name = String(p.base || '') + '.pdf';
+  const it = DriveApp.getFolderById(prop_('PENDING_FOLDER_ID')).getFilesByName(name);
+  if (!it.hasNext()) throw new Error('找不到 ' + name);
+  const bytes = it.next().getBlob().getBytes();
+  const CHUNK = 4 * 1024 * 1024;
+  const parts = Math.max(1, Math.ceil(bytes.length / CHUNK));
+  const part = Math.min(Math.max(0, Number(p.part) || 0), parts - 1);
+  const slice = bytes.slice(part * CHUNK, Math.min(bytes.length, (part + 1) * CHUNK));
+  return json_({ ok: true, size: bytes.length, parts: parts, part: part, data: Utilities.base64Encode(slice) });
+}
+
 // GET ?action=list&token=…&module=…&exam=…&branch=…  → 該分校、該測驗的上傳紀錄與批改結果
 function doGet(e) {
   try {
     const p = e.parameter || {};
     checkToken_(p.token);
+    if (p.action === 'download') return download_(p);
     if (p.action !== 'list') throw new Error('unknown action');
     const pending = filesByName_(DriveApp.getFolderById(prop_('PENDING_FOLDER_ID')));
     const results = filesByName_(DriveApp.getFolderById(prop_('RESULTS_FOLDER_ID')));

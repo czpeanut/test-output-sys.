@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO / "grader"))
 import grade_scans as gs  # noqa: E402
 
 DOCS = ["README.md", "AGENT_PROMPT.md", "作業流程.md", "批改標準.md", "檔案格式.md"]
-TOOLS = ["grade_scans.py", "pipeline_grade.py", "verify_results.py", "import_results.py", "test_grader.py"]
+TOOLS = ["grade_scans.py", "pipeline_grade.py", "verify_results.py", "import_results.py", "fetch_pdf.py", "test_grader.py"]
 
 
 def answer_key_md(data: dict) -> str:
