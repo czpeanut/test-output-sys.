@@ -43,6 +43,21 @@ def load_quiz_data(quiz_js_path: Path) -> dict:
     return json.loads(out)
 
 
+# 數字（整數／小數／分數／帶分數）後面接的純文字單位
+NUMBER_THEN_TEXT = re.compile(r"^(\d+(?:\.\d+)?(?: \d+/\d+|/\d+)?)\s*([^\d\s/:.].*)$")
+
+
+def strip_trailing_unit_text(s: str) -> str:
+    """「6人」「3次」「91枚」「5個面」「68m/min」→ 只留數字；剩下的文字若還含數字（m^2 的次方除外）則不動，避免把算式誤判成答案"""
+    m = NUMBER_THEN_TEXT.match(s)
+    if not m:
+        return s
+    rest = re.sub(r"\^[23]|[²³]", "", m.group(2))
+    if re.search(r"\d", rest):
+        return s
+    return m.group(1)
+
+
 def normalize_math_answer(raw: str) -> str:
     """正規化學生手寫數學填充答案（支援去單位、全形轉半形、時間與帶分數）"""
     if not raw:
@@ -78,6 +93,8 @@ def normalize_math_answer(raw: str) -> str:
     s = re.sub(r"\s*/\s*", "/", s)
     s = re.sub(r"\s*:\s*", ":", s)
     s = re.sub(r"\s+", " ", s).strip()
+    # 單位清單沒列到的量詞（如 人、次、枚、個面）：數字後面只剩文字、不含其他數字時，視為單位一律剝除
+    s = strip_trailing_unit_text(s)
     # 時間前導零正規化 09:12 -> 9:12
     m_time = re.match(r"^0?(\d{1,2}):(\d{2})$", s)
     if m_time:
