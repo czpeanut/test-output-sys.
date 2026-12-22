@@ -15,7 +15,8 @@
       "answers": ["B", "D", "", ...],              # 國語／英語：選項字母，空白題填 ""
                                                    # 數學：照抄手寫內容（含單位也沒關係），例 "6包"、"1 13/24"、"9:12"
       "translation_suggested_score": 4.5,          # 只有英語：翻譯題建議分 0～6（可 0.5）
-      "low_confidence_questions": [12]}            # 看不清楚的題號（沒有就給 []）
+      "low_confidence_questions": [12],            # 看不清楚的題號（沒有就給 []）
+      "review_notes": ["姓名字跡潦草，推測為「王小明」"]}  # 選填：請分校確認的事項，會列在分校頁面
    ]
 
 批改規則、數學單位處理與成績單系統一致；姓名會依 .meta.json 內的名冊（rosterNames）校正一字之差。
@@ -47,7 +48,12 @@ def grade_records(records: list[dict], meta: dict) -> list[dict]:
         if len(answers) != num_q:
             raise SystemExit(f"第 {i} 位（{rec.get('student_name', '?')}）作答數 {len(answers)} 題，應為 {num_q} 題")
         rec = {**rec, "answers": answers, "grade_name": exam, "branch": meta.get("branch", "")}
-        results.append(gs.grade_student(rec, grade_cfg, subject))
+        graded = gs.grade_student(rec, grade_cfg, subject)
+        notes = [str(n).strip() for n in (rec.get("review_notes") or []) if str(n).strip()]
+        if notes:  # 待分校確認的事項（姓名辨識、塗改、與老師手寫分數不同等），會顯示在分校頁面
+            graded["review_notes"] = notes
+            graded["needs_review"] = True
+        results.append(graded)
     return gs.reconcile_student_names(results, meta.get("rosterNames") or [])
 
 
